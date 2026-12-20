@@ -20,10 +20,12 @@ public abstract class FoodUtilsMixin
 	private static void getFoodTier(ItemStack foodStack, CallbackInfoReturnable<Integer> cir)
 	{
 		var tier = FoodUtils2.getTaggedFoodTier(foodStack);
+
 		if (tier > 0)
 		{
 			cir.setReturnValue(tier);
 		}
+
 	}
 
 	@Redirect(method = "getFoodValue(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/food/FoodProperties;D)D", remap = false, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getItem()Lnet/minecraft/world/item/Item;", remap = true))
@@ -44,7 +46,6 @@ public abstract class FoodUtilsMixin
 		return FoodUtils2.getTierRepresentedFood(foodStack.getItemStack());
 	}
 
-	// The intervening getItem() supplies the real food identity to checkLastEaten.
 	@Redirect(method = "getBestFoodForCitizen", remap = false, at = @At(value = "INVOKE", target = "Lcom/minecolonies/api/crafting/ItemStorage;getItem()Lnet/minecraft/world/item/Item;", remap = false, ordinal = 2))
 	private static Item getBestFoodForCitizen2(ItemStorage foodStack)
 	{
