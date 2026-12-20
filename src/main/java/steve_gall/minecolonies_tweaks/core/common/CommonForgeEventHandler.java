@@ -3,21 +3,46 @@ package steve_gall.minecolonies_tweaks.core.common;
 import java.util.HashMap;
 
 import com.minecolonies.api.colony.IColonyManager;
+import com.minecolonies.api.util.constant.TranslationConstants;
 import com.minecolonies.core.entity.citizen.EntityCitizen;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import steve_gall.minecolonies_tweaks.api.common.research.ResearchEffectChangedEventArgs;
 import steve_gall.minecolonies_tweaks.core.common.colony.ColonyExtension;
+import steve_gall.minecolonies_tweaks.core.common.item.FoodUtils2;
 import steve_gall.minecolonies_tweaks.core.common.research.GlobalResearchEffectExtension;
 
 public class CommonForgeEventHandler
 {
+	@SubscribeEvent(priority = EventPriority.LOW)
+	public void onItemTooltip(ItemTooltipEvent e)
+	{
+		var tier = FoodUtils2.getTaggedFoodTier(e.getItemStack());
+
+		if (tier > 0)
+		{
+			var key = TranslationConstants.TIER_TOOLTIP + tier;
+			var tooltip = e.getToolTip();
+
+			if (tooltip.stream().noneMatch(line -> line.getContents() instanceof TranslatableContents text && text.getKey().equals(key)))
+			{
+				tooltip.add(Math.min(1, tooltip.size()), Component.translatable(key));
+			}
+
+		}
+
+	}
+
 	@SubscribeEvent
 	public void onLivingChangeTarget(LivingChangeTargetEvent e)
 	{
