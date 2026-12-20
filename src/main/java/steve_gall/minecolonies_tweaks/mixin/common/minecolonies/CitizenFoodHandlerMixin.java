@@ -21,7 +21,7 @@ public abstract class CitizenFoodHandlerMixin
 	private EvictingQueue<Item> lastEatenFoods;
 
 	@SuppressWarnings("deprecation")
-	@WrapOperation(method = "getFoodHappinessStats", remap = false, at = @At(value = "NEW", target = "com/minecolonies/api/entity/citizen/citizenhandlers/ICitizenFoodHandler$CitizenFoodStats"))
+	@WrapOperation(method = "getFoodHappinessStats", remap = false, at = @At(value = "NEW", target = "com/minecolonies/api/entity/citizen/citizenhandlers/ICitizenFoodHandler$CitizenFoodStats", remap = false))
 	private CitizenFoodStats getFoodHappinessStats(int diversity, int quality, Operation<CitizenFoodStats> operation)
 	{
 		for (var foodItem : this.lastEatenFoods)
